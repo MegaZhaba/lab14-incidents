@@ -1,0 +1,25 @@
+route:
+  receiver: tickets                  # default: somebody looks at it during working hours
+  group_by: [alertname, job]         # one notification per problem, not per label combination
+  group_wait: 30s                    # collect alerts that start together into one message
+  group_interval: 5m                 # new alerts in an existing group: at most every 5 min
+  repeat_interval: 4h                # still firing? remind, but not every minute
+  routes:
+    - matchers: ['severity="page"']
+      receiver: pager
+      repeat_interval: 1h
+
+receivers:
+  - name: pager
+    webhook_configs:
+      - url: http://webhook:8080/pager
+        send_resolved: true
+  - name: tickets
+    webhook_configs:
+      - url: http://webhook:8080/tickets
+        send_resolved: true
+
+inhibit_rules:
+  # payments is not even scraped -> checkout errors are a consequence, page only for the cause
+  - source_matchers: ['alertname="TargetDown"', 'job="payments"']
+    target_matchers: ['alertname=~"CheckoutErrorBudget.*|HighErrorRatio"']

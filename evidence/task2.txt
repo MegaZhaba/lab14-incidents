@@ -1,0 +1,47 @@
+## @13:41:00  burn5m / burn1h / burn30m / burn6h
+{"__name__": "slo:checkout_burn_rate:5m"}                                                       0
+{"__name__": "slo:checkout_burn_rate:1h"}                                                       8.233867901083931
+{}                                                                                              12.074307346359051
+{}                                                                                              8.233867901083931
+## @13:44:00  burn5m / burn1h / burn30m / burn6h
+{"__name__": "slo:checkout_burn_rate:5m"}                                                       10.650887573964496
+{"__name__": "slo:checkout_burn_rate:1h"}                                                       8.824170520633302
+{}                                                                                              12.293144208037825
+{}                                                                                              8.8241705206333
+## @13:46:45  burn5m / burn1h / burn30m / burn6h
+{"__name__": "slo:checkout_burn_rate:5m"}                                                       21.428571428571427
+{"__name__": "slo:checkout_burn_rate:1h"}                                                       9.361646102019678
+{}                                                                                              11.58044613194115
+{}                                                                                              9.361646102019682
+## @13:50:00  burn5m / burn1h / burn30m / burn6h
+{"__name__": "slo:checkout_burn_rate:5m"}                                                       19.774011299435028
+{"__name__": "slo:checkout_burn_rate:1h"}                                                       10.270645773191829
+{}                                                                                              12.015137180700094
+{}                                                                                              10.270645773191825
+## @13:55:00  burn5m / burn1h / burn30m / burn6h
+{"__name__": "slo:checkout_burn_rate:5m"}                                                       17.575757575757574
+{"__name__": "slo:checkout_burn_rate:1h"}                                                       10.835579493198862
+{}                                                                                              10.214797136038186
+{}                                                                                              10.835579493198862
+## @14:00:00  burn5m / burn1h / burn30m / burn6h
+{"__name__": "slo:checkout_burn_rate:5m"}                                                       26.21082621082621
+{"__name__": "slo:checkout_burn_rate:1h"}                                                       12.900397113095016
+{}                                                                                              13.226263580538497
+{}                                                                                              12.08751853253707
+## @14:04:15  burn5m / burn1h / burn30m / burn6h
+{"__name__": "slo:checkout_burn_rate:5m"}                                                       22.857142857142854
+{"__name__": "slo:checkout_burn_rate:1h"}                                                       14.402387762696582
+{}                                                                                              16.41718976339932
+{}                                                                                              12.669324385554257
+## @14:05:15  burn5m / burn1h / burn30m / burn6h
+{"__name__": "slo:checkout_burn_rate:5m"}                                                       21.262458471760798
+{"__name__": "slo:checkout_burn_rate:1h"}                                                       14.68161786547521
+{}                                                                                              17.048222113979538
+{}                                                                                              12.732704492146679
+## raw error ratio 1h (task query) @14:05:15
+{}                                                                                              0.07358182709999231
+## ALERTS @14:05:30
+{"__name__": "ALERTS", "alertname": "CheckoutErrorBudgetSlowBurn", "alertstate": "firing", "severity": "ticket", "slo": "checkout-availability"} 1
+{"__name__": "ALERTS", "alertname": "CheckoutErrorBudgetFastBurn", "alertstate": "firing", "severity": "page", "slo": "checkout-availability"} 1
+## checkout rate req/s
+{}                                                                                              1.023728813559322

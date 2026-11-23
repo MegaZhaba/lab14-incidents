@@ -1,0 +1,11 @@
+2026-11-23T12:57:46Z PHASE A1: stack up since 2026-11-23T12:56:22Z, payments 1.0.0, STARTER rules+routing
+2026-11-23T13:11:42Z DEPLOY payments 1.1.0 (phase A2, starter config)
+2026-11-23T13:26:43Z ROLLBACK payments 1.0.0
+2026-11-23T13:26:43Z CONFIG: fixed rules.yml + alertmanager.yml loaded (phase B1)
+2026-11-23T13:41:45Z DEPLOY payments 1.1.0 (phase B2 / Task 2 SLO run)
+2026-11-23T14:21:42Z ROLLBACK payments 1.0.0 (end Task 2)
+2026-11-23T14:31:43Z FINAL: DEPLOY payments 1.1.0
+2026-11-23T14:46:44Z FINAL: STOP payments (outage)
+2026-11-23T14:48:34Z FINAL: START payments (1.1.0 again)
+2026-11-23T14:53:40Z FINAL: ROLLBACK payments 1.0.0
+2026-11-23T14:53:40Z SCHEDULE DONE

@@ -1,0 +1,7 @@
+Alertname  Starts At  Summary  State  
+Alertname                    Starts At                Summary                                                                      State   
+CheckoutErrorBudgetSlowBurn  2026-11-23 13:31:47 UTC  Checkout burns its error budget 17.4x too fast (6h window, threshold 6x)     active  
+CheckoutErrorBudgetFastBurn  2026-11-23 14:35:42 UTC  Checkout burns its error budget 24.2x too fast (1h window, threshold 14.4x)  active  
+HighErrorRatio               2026-11-23 14:37:56 UTC  payments: 12.01% of requests fail with 5xx (5m, threshold 2 %)               active  
+HighErrorRatio               2026-11-23 14:39:01 UTC  shop: 9.345% of requests fail with 5xx (5m, threshold 2 %)                   active  
+Mon Nov 23 14:48:44 UTC 2026

@@ -1,0 +1,22 @@
+$ docker compose down
+ Network shoplab_default Removing 
+ Network shoplab_default Removed 
+$ docker compose up -d
+ Container shoplab-traffic-1 Started 
+ Container shoplab-alertmanager-1 Started 
+$ docker compose ps
+SERVICE        STATUS
+alertmanager   Up 9 seconds
+alloy          Up 10 seconds
+grafana        Up 10 seconds
+loki           Up 10 seconds
+payments       Up 10 seconds
+prometheus     Up 10 seconds
+shop           Up 9 seconds
+traffic        Up 9 seconds
+webhook        Up 10 seconds
+$ curl -s 'localhost:3000/api/search?query=ShopLab'
+[{"id":3686653230723072,"uid":"shoplab-red","orgId":1,"title":"ShopLab — RED","uri":"db/shoplab-e28094-red","url":"/d/shoplab-red/shoplab-e28094-red","slug":"","type":"dash-db","tags":["lab14","shoplab"],"isStarred":false,"folderId":3686653135450112,"folderUid":"dg56ftygcak1sb","folderTitle":"lab14","folderUrl":"/dashboards/f/dg56ftygcak1sb/lab14","sortMeta":0,"isDeleted":false}]
+$ curl -s localhost:3000/api/dashboards/uid/shoplab-red  (title, number of panels incl. rows, provisioned?)
+ShopLab — RED 10 provisioned= True shoplab.json
+Mon Nov 23 15:05:45 UTC 2026

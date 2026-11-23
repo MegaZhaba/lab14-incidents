@@ -1,0 +1,44 @@
+## 1. failing checkouts in shop logs: {service="shop"} | json | status=502
+13:11:48.014 [shop] {"ts": "2026-11-23T13:11:48.014+00:00", "level": "ERROR", "service": "shop", "version": "1.0.0", "msg": "request", "request_id": "5155c3a4bbd24202", "method": "POST", "path": "/api/checkout", "status": 502, "duration_ms": 34.1, "card": "unionpay", "upstream_status": 500}
+13:11:55.700 [shop] {"ts": "2026-11-23T13:11:55.699+00:00", "level": "ERROR", "service": "shop", "version": "1.0.0", "msg": "request", "request_id": "8a3cc098003f457d", "method": "POST", "path": "/api/checkout", "status": 502, "duration_ms": 70.5, "card": "unionpay", "upstream_status": 500}
+-- 2 line(s)
+
+## 2. all lines of request 8a3cc098003f457d from both services: {service=~"shop|payments"} |= "8a3cc098003f457d"
+13:11:55.698 [payments] {"ts": "2026-11-23T13:11:55.698+00:00", "level": "ERROR", "service": "payments", "version": "1.1.0", "msg": "currency KZT not supported by the new unionpay client", "request_id": "8a3cc098003f457d"}
+13:11:55.698 [payments] {"ts": "2026-11-23T13:11:55.698+00:00", "level": "ERROR", "service": "payments", "version": "1.1.0", "msg": "request", "request_id": "8a3cc098003f457d", "method": "POST", "path": "/api/pay", "status": 500, "duration_ms": 67.7, "card": "unionpay", "amount": 44756, "card_number": "8557547396308977"}
+13:11:55.700 [shop] {"ts": "2026-11-23T13:11:55.699+00:00", "level": "ERROR", "service": "shop", "version": "1.0.0", "msg": "request", "request_id": "8a3cc098003f457d", "method": "POST", "path": "/api/checkout", "status": 502, "duration_ms": 70.5, "card": "unionpay", "upstream_status": 500}
+-- 3 line(s)
+
+## 3. own request with a chosen ID
+HTTP/1.1 502 BAD GATEWAY
+Server: Werkzeug/3.1.9 Python/3.12.16
+Date: Mon, 23 Nov 2026 13:12:09 GMT
+Content-Type: application/json
+Content-Length: 44
+X-Request-ID: lab-megazhaba-1
+Connection: close
+
+{"error":"payment failed","order":"failed"}
+
+## 4. find own request: {service=~"shop|payments"} |= "lab-megazhaba-1"
+13:12:09.152 [payments] {"ts": "2026-11-23T13:12:09.152+00:00", "level": "ERROR", "service": "payments", "version": "1.1.0", "msg": "currency KZT not supported by the new unionpay client", "request_id": "lab-megazhaba-1"}
+13:12:09.152 [payments] {"ts": "2026-11-23T13:12:09.152+00:00", "level": "ERROR", "service": "payments", "version": "1.1.0", "msg": "request", "request_id": "lab-megazhaba-1", "method": "POST", "path": "/api/pay", "status": 500, "duration_ms": 65.3, "card": "unionpay", "amount": 1000, "card_number": "4000000000000000"}
+13:12:09.154 [shop] {"ts": "2026-11-23T13:12:09.153+00:00", "level": "ERROR", "service": "shop", "version": "1.0.0", "msg": "request", "request_id": "lab-megazhaba-1", "method": "POST", "path": "/api/checkout", "status": 502, "duration_ms": 68.5, "card": "unionpay", "upstream_status": 500}
+-- 3 line(s)
+
+## 5. Experiment: what if X-Request-ID is NOT passed on (simulated: shop->payments without header = what payments would log)
+payments answered X-Request-ID: 5f0bd1a2ea3b4b0b
+(shop would log its own id, payments a different one -> the two log lines cannot be joined)
+-- 0 line(s)
+13:12:16.365 [payments] {"ts": "2026-11-23T13:12:16.365+00:00", "level": "INFO", "service": "payments", "version": "1.1.0", "msg": "request", "request_id": "5f0bd1a2ea3b4b0b", "method": "POST", "path": "/api/pay", "status": 200, "duration_ms": 51.9, "card": "visa", "amount": 7, "card_number": "4000000000000000"}
+-- 1 line(s)
+
+## 6. Loki index labels: curl localhost:3100/loki/api/v1/labels
+{"status":"success","data":["service","service_name"]}
+
+## values of service:
+{"status":"success","data":["alertmanager","alloy","grafana","loki","payments","prometheus","shop","webhook"]}
+
+## distinct request_id in last 15m (would-be streams if it were a label):
+maximum number of series (500) reached for a single query; consider reducing query cardinality by adding more specific stream selectors, reducing the time range, or aggregating results with functions like sum(), count() or topk()
+log lines with a request_id in 15m (≈ distinct ids): 3421

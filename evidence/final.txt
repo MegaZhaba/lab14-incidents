@@ -1,0 +1,39 @@
+## Final challenge evidence (deploy 14:31:43, stop 14:46:44, start 14:48:34, rollback 14:53:40)
+## failed checkouts during incident: sum(increase(http_requests_total{job="shop",route="/api/checkout",status=~"5.."}[24m])) @14:55
+{}                                                                                              289.0034843205575
+## all checkouts, same window
+{}                                                                                              1664.7804878048782
+## failed by status
+{"status": "502"}                                                                               289.0034843205575
+## checkout rate (req/s, 1h)
+{}                                                                                              1.117941585535466
+## restarts: changes(process_start_time_seconds{job="payments"}[1h]) @14:55
+{"instance": "payments:8000", "job": "payments"}                                                4
+## process_start_time payments @14:55
+{"__name__": "process_start_time_seconds", "instance": "payments:8000", "job": "payments"}      1795445620.04
+## up{job="payments"} @14:47:30
+{"__name__": "up", "instance": "payments:8000", "job": "payments"}                              0
+## LogQL: failures by card, payments 500 in final window
+{"card": "unionpay"}                                                             143
+## LogQL: shop 502 by reason (upstream_status vs upstream_error)
+{"upstream_status": "500"}                                                       143
+{}                                                                               145
+## LogQL: shop 502 by card during outage window
+{"card": "mastercard"}                                                           42
+{"card": "unionpay"}                                                             14
+{"card": "visa"}                                                                 89
+## LogQL: lines with 16-digit card numbers per version
+{"version": "1.1.0"}                                                             1366
+## LogQL: error message
+{"msg": "currency KZT not supported by the new unionpay client"}                 143
+## first/last error lines
+first payments 500: {"ts": "2026-11-23T14:31:46.143+00:00", "level": "ERROR", "service": "payments", "version": "1.1.0", "msg": "request", "request_id": "c079118254f84bdf", "method": "POST", "path": "/api/pay", "status":
+forward payments unreachable: {"ts": "2026-11-23T14:46:44.495+00:00", "level": "ERROR", "service": "shop", "version": "1.0.0", "msg": "request", "request_id": "f7545de5cab645a4", "method": "POST", "path": "/api/checkout", "status": 502, "duration_ms": 1.8, "card": "visa", "upstream_error": "<urlopen error [Errno -2] Name or service not known>"}
+backward payments unreachable: {"ts": "2026-11-23T14:48:34.733+00:00", "level": "ERROR", "service": "shop", "version": "1.0.0", "msg": "request", "request_id": "db234d2dc3c04bc0", "method": "POST", "path": "/api/checkout", "status": 502, "duration_ms": 2.1, "card": "mastercard", "upstream_error": "<urlopen error [Errno -2] Name or service not known>"}
+last payments 500: {"ts": "2026-11-23T14:53:30.605+00:00", "level": "ERROR", "service": "payments", "version": "1.1.0", "msg": "request", "
+## after rollback: checkout 5xx in 5m @15:03
+{}                                                                                              0
+{"__name__": "slo:checkout_errors:ratio_rate5m"}                                                0
+## whole lab day: failed checkouts 12:56-15:03 (and total)
+{}                                                                                              701.5161000750188
+{}                                                                                              8673.747222858998

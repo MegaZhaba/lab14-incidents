@@ -1,0 +1,5 @@
+2026-11-23T13:31:43.864062593Z /pager [RESOLVED] ErrorsDetected {'instance': 'payments:8000', 'job': 'payments', 'method': 'POST', 'route': '/api/pay', 'severity': 'page', 'status': '500'} :: errors!!!
+2026-11-23T13:31:43.864537780Z /pager [RESOLVED] ErrorsDetected {'instance': 'shop:8000', 'job': 'shop', 'method': 'POST', 'route': '/api/checkout', 'severity': 'page', 'status': '502'} :: errors!!!
+2026-11-23T13:32:17.233810814Z /tickets [FIRING] CheckoutErrorBudgetSlowBurn {'severity': 'ticket', 'slo': 'checkout-availability'} :: Checkout burns its error budget 10.4x too fast (6h window, threshold 6x)
+2026-11-23T13:48:06.819730359Z /tickets [FIRING] HighErrorRatio {'job': 'payments', 'severity': 'ticket'} :: payments: 10.82% of requests fail with 5xx (5m, threshold 2 %)
+2026-11-23T13:50:01.820417434Z /tickets [FIRING] HighErrorRatio {'job': 'shop', 'severity': 'ticket'} :: shop: 3.785% of requests fail with 5xx (5m, threshold 2 %)

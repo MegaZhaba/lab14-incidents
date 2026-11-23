@@ -1,0 +1,61 @@
+evaluated at 2026-11-23T13:11:00Z (payments 1.0.0, stack up since 12:56:22)
+## p0.50 per route: histogram_quantile(0.50, sum by (route, le) (rate(http_request_duration_seconds_bucket{job="shop"}[5m])))
+{"route": "/api/checkout"}                                                                      0.062435233160621766
+{"route": "/api/search"}                                                                        0.04190528634361233
+## p0.95 per route: histogram_quantile(0.95, sum by (route, le) (rate(http_request_duration_seconds_bucket{job="shop"}[5m])))
+{"route": "/api/checkout"}                                                                      0.09624352331606217
+{"route": "/api/search"}                                                                        1.455172413793103
+## p0.99 per route: histogram_quantile(0.99, sum by (route, le) (rate(http_request_duration_seconds_bucket{job="shop"}[5m])))
+{"route": "/api/checkout"}                                                                      0.09924870466321245
+{"route": "/api/search"}                                                                        2.291034482758619
+## average per route
+{"route": "/api/checkout"}                                                                      0.059108624103448464
+{"route": "/api/search"}                                                                        0.13566003141707653
+## share of /api/search slower than 0.5s (5m)
+{}                                                                                              0.08292079207920788
+## share of /api/search slower than 0.5s (14m)
+{}                                                                                              0.08579210167952778
+## searches in 14m: total, <=0.5s, <=0.75s, <=1s, <=2.5s
+{}                                                                                              2216.1916167664667
+{}                                                                                              2026.059880239521
+{}                                                                                              2026.059880239521
+(empty result)
+{}                                                                                              2216.1916167664667
+## LogQL slow searches (sample)
+13:10:55.631 [shop] 1283.8ms  q=book shoes book lamp tea bag
+13:10:57.307 [shop] 1122.7ms  q=book phone lamp pen shoes bag
+13:11:00.281 [shop] 1038.4ms  q=lamp bag pen phone phone laptop
+13:11:08.164 [shop] 1293.6ms  q=pen book pen laptop chair phone
+13:11:11.425 [shop] 1216.7ms  q=lamp shoes shoes tea lamp shoes
+13:11:18.244 [shop] 998.9ms  q=laptop lamp phone tea kazakh phone
+13:11:24.919 [shop] 1179.0ms  q=kazakh shoes shoes kazakh book tea
+13:11:26.464 [shop] 1308.9ms  q=laptop chair bag phone tea shoes
+13:11:30.199 [shop] 1285.6ms  q=bag pen shoes bag book pen
+13:11:40.298 [shop] 1285.0ms  q=tea book laptop book chair lamp
+13:11:43.016 [shop] 1000.6ms  q=pen bag shoes kazakh book bag
+13:11:44.075 [shop] 969.7ms  q=phone phone kazakh shoes shoes tea
+-- 12 line(s)
+## LogQL bonus: count by long (14m)
+{"long": "no"}                                                                   2022
+{"long": "yes"}                                                                  189
+## LogQL bonus: avg duration_ms by long
+{"long": "no"}                                                                   40.34693372898115
+{"long": "yes"}                                                                  1179.175661375661
+## LogQL: slow (>500ms) searches split by long
+{"long": "yes"}                                                                  189
+## LogQL: max duration of short / min of long
+{"long": "no"}                                                                   66.8
+{"long": "yes"}                                                                  1434.3
+{"long": "no"}                                                                   20.4
+{"long": "yes"}                                                                  928.5
+## (fix: le label is "1.0", not "1") all buckets for /api/search, 14m:
+{"le": "0.025"}                                                                                 245.46107784431138
+{"le": "0.05"}                                                                                  1495.9041916167664
+{"le": "0.1"}                                                                                   2026.059880239521
+{"le": "0.25"}                                                                                  2026.059880239521
+{"le": "0.5"}                                                                                   2026.059880239521
+{"le": "0.75"}                                                                                  2026.059880239521
+{"le": "1.0"}                                                                                   2046.1796407185627
+{"le": "2.5"}                                                                                   2216.1916167664667
+{"le": "5.0"}                                                                                   2216.1916167664667
+{"le": "+Inf"}                                                                                  2216.1916167664667
