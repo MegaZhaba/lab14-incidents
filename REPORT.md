@@ -20,11 +20,11 @@ How the queries were run: in Grafana **Explore** / Prometheus UI (screenshots) a
 | 14:31:43 / 14:46:44 / 14:48:34 / 14:53:40 | Final Challenge: deploy 1.1.0 → `docker compose stop payments` → `start` → rollback 1.0.0 | fixed |
 
 ```
-12:56      13:11:42      13:26:43        13:41:45                       14:21:4x   14:31     14:46-14:48   14:53
-  |  1.0.0   |   1.1.0     |   1.0.0       |        1.1.0 (40 min)        |  1.0.0   | 1.1.0 |  DOWN  |1.1.0| 1.0.0
-  |<-- starter alerts ---->|<------------------- fixed rules + routing ------------------------------------------>
-  |    Task 3 "before"     |  Task 3 "after" (30 min) ...|
-                                           |<-------- Task 2 --------------->|          |<---- Final Challenge ---->|
+12:56     13:11:42  13:26:43  13:41:45       14:21:42  14:31:43  14:46:44  14:48:34  14:53:40
+  | 1.0.0   | 1.1.0   | 1.0.0   | 1.1.0 (40m)  | 1.0.0   | 1.1.0   | DOWN    | 1.1.0   | 1.0.0
+  |<- starter ------->|<------------ fixed rules + routing ------------------------------->
+  |   Task 3 "before" | Task 3 "after" (30 min) |
+                                |<- Task 2 ----->|         |<------ Final Challenge ---->|
 ```
 
 ---

@@ -3,8 +3,8 @@
 **Variant: A** (Task 1 search latency · Task 2 checkout SLO + burn-rate alerts · Task 3 noisy alert ·
 Task 4 request tracing across services · Task 5 dashboard as code) + Final Challenge.
 
-* Report with all queries, results, screenshots and answers: [`REPORT.md`](REPORT.md)
-* Postmortem of the reproduced night: [`POSTMORTEM.md`](POSTMORTEM.md)
+* Report with all queries, results, screenshots and answers: [`REPORT.md`](REPORT.md) (PDF: [`REPORT.pdf`](REPORT.pdf))
+* Postmortem of the reproduced night: [`POSTMORTEM.md`](POSTMORTEM.md) (PDF: [`POSTMORTEM.pdf`](POSTMORTEM.pdf))
 
 ## Start the stack
 
